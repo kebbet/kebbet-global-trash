@@ -79,6 +79,7 @@ class Kebbet_Global_Trash_List extends \WP_List_Table {
 	 */
 	protected static function get_notice_message( $type, $args ) {
 		$css_classes = 'notice notice-large';
+		$message     = '';
 
 		switch ( $type ) {
 			case 'restore':
@@ -105,12 +106,13 @@ class Kebbet_Global_Trash_List extends \WP_List_Table {
 					$message      = __( 'No items has been deleted.', 'kebbet-global-trash' );
 				}
 				break;
-			
+
 			default:
 				break;
 		}
-
-		echo '<div class="' . esc_attr( $css_classes ) . '">' . $message . '</div>';
+		if ( $message ) {
+			echo '<div class="' . esc_attr( $css_classes ) . '">' . $message . '</div>';
+		}
 	}
 
 	/**
@@ -158,7 +160,7 @@ class Kebbet_Global_Trash_List extends \WP_List_Table {
 	 * @global $wpdb
 	 *
 	 * @param string $filter_data Post type filter selection.
-	 * @return intval
+	 * @return int
 	 */
 	public static function record_count( $filter_data ) {
 		global $wpdb;
@@ -372,8 +374,7 @@ class Kebbet_Global_Trash_List extends \WP_List_Table {
 		$this->process_bulk_action();
 
 		if ( ( isset( $_GET['untrashed'] ) && isset( $_GET['ids'] ) ) ) {
-			$notice = self::get_notice_message( 'restore', array( 'post_id' => wp_unslash( trim( $_GET['ids'] ) ) ) );
-			echo $notice;
+			self::get_notice_message( 'restore', array( 'post_id' => wp_unslash( trim( $_GET['ids'] ) ) ) );
 		}
 
 		$filter_data  = self::filter_selection( $_POST, true );
@@ -423,6 +424,7 @@ class Kebbet_Global_Trash_List extends \WP_List_Table {
 					$real_action = wp_unslash( $_POST['delete_all'] );
 				}
 				$delete_count = 0;
+				$has_deleted  = false;
 				switch ( $real_action ) {
 					case $this->_args['delete_all_name']:
 						$trash_items = self::get_trash_items( false, 1 );
@@ -433,7 +435,7 @@ class Kebbet_Global_Trash_List extends \WP_List_Table {
 						}
 						break;
 
-					case '';
+					case '':
 						break;
 
 					default:
@@ -449,8 +451,7 @@ class Kebbet_Global_Trash_List extends \WP_List_Table {
 					'has_deleted'  => $has_deleted,
 					'delete_count' => $delete_count,
 				);
-				$notice      = self::get_notice_message( 'delete', $notice_args );
-				echo $notice;
+				self::get_notice_message( 'delete', $notice_args );
 				break;
 
 			case $this->_args['trash_action_name']:
@@ -490,8 +491,7 @@ class Kebbet_Global_Trash_List extends \WP_List_Table {
 				'has_deleted'  => $has_deleted,
 				'delete_count' => $delete_count,
 			);
-			$notice      = self::get_notice_message( 'delete', $notice_args );
-			echo $notice;
+			self::get_notice_message( 'delete', $notice_args );
 		}
 	}
 
@@ -508,7 +508,7 @@ class Kebbet_Global_Trash_List extends \WP_List_Table {
 		}
 
 		/**
-		 * The `delete_all` is set when deleting all posts of a post type, from a post type filtered view, 
+		 * The `delete_all` is set when deleting all posts of a post type, from a post type filtered view,
 		 * and to make sure all posts are displayed, do not filter the view.
 		 */
 		if ( true === $prepare && isset( $data['delete_all'] ) ) {
@@ -542,11 +542,11 @@ class Kebbet_Global_Trash_List extends \WP_List_Table {
 
 			if ( ! is_wp_error( $post_type ) ) {
 				$post_type_object = get_post_type_object( $post_type );
-			}
-			if ( ! is_wp_error( $post_type_object ) ) {
-				$post_type_data[$post_type_object->name] = $post_type_object->labels->name;
-			}
 
+				if ( ! is_wp_error( $post_type_object ) ) {
+					$post_type_data[$post_type_object->name] = $post_type_object->labels->name;
+				}
+			}
 		}
 
 		if ( empty( $post_type_data ) ) {

@@ -18,11 +18,21 @@ require_once plugin_dir_path( __FILE__ ) . 'class-kebbet-trash.php';
  */
 class Plugin_Loader {
 
-	// Class instance.
-	static $instance;
+	/**
+	 * Singleton class instance.
+	 *
+	 * @since 1.0.0
+	 * @var Plugin_Loader|null
+	 */
+	static $instance = null;
 
-	// Global trash WP_List_Table object.
-	public $trash_items_obj;
+	/**
+	 * WordPress list table instance for displaying trashed items.
+	 *
+	 * @since 1.0.0
+	 * @var WP_List_Table|null
+	 */
+	public $trash_items_obj = null;
 
 	/**
 	 * Class constructor
