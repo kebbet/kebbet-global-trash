@@ -16,6 +16,9 @@
 - [verkan.se](https://verkan.se)
 
 ## Changelog
+### 1.0.2 (2026-12-31)
+- Minor fixes to linting and code quality.
+
 ### 1.0.1 (2023-08-25)
 - Adds trash date column
 - Minor style adjustments to empty table.

@@ -3,7 +3,7 @@
  * Plugin Name:       Kebbet plugins - Global trash for a site
  * Plugin URI:        https://github.com/kebbet/kebbet-global-trash
  * Description:       Adds a tools page with a global trash list, to handle all trashed post items.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Network:           true
  * Author:            Erik Betshammar
  * Author URI:        https://verkan.se
@@ -21,7 +21,7 @@
 
 namespace kebbet\global_trash;
 
-const KEBBET_GLOBAL_TRASH_VERSION = '1.0.1';
+const KEBBET_GLOBAL_TRASH_VERSION = '1.0.2';
 /**
  * Hook into the 'init' action
  */
